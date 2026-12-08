@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Guarded PM</title>
+  </head>
+  <body>
+    <header class="top">
+      <div class="brand">
+        <span class="logo" aria-hidden="true">◆</span>
+        <div>
+          <h1>Guarded PM</h1>
+          <p class="tag">Prediction markets with on-chain circuit breakers</p>
+        </div>
+      </div>
+      <div class="top-right">
+        <span class="pill">Devnet</span>
+        <button id="connect" class="btn">Connect wallet</button>
+      </div>
+    </header>
+
+    <main class="layout">
+      <aside class="side">
+        <section class="panel">
+          <div class="panel-head">
+            <h2>Markets</h2>
+            <button id="toggle-create" class="btn small ghost">+ New</button>
+          </div>
+          <form id="create" class="create" hidden>
+            <label>Question
+              <input name="question" maxlength="200" value="Will SOL close above $200 today?" required />
+            </label>
+            <div class="grid2">
+              <label>Betting closes in (min)<input name="closeMin" type="number" min="1" step="0.5" value="5" /></label>
+              <label>Cool-down (sec)<input name="cooldown" type="number" min="0" value="90" /></label>
+              <label>Dispute window (sec)<input name="dispute" type="number" min="0" value="30" /></label>
+              <label>Fee (%)<input name="fee" type="number" min="0" max="5" step="0.1" value="1" /></label>
+              <label>Max bet share (%)<input name="share" type="number" min="1" max="100" value="50" /></label>
+              <label>Cap kicks in at pool (SOL)<input name="minPool" type="number" min="0" step="0.01" value="0.1" /></label>
+              <label>Cool-down max bet (SOL)<input name="cdMax" type="number" min="0" step="0.001" value="0.01" /></label>
+            </div>
+            <label>Resolver<input name="resolver" placeholder="defaults to your wallet" /></label>
+            <label>Guardian<input name="guardian" placeholder="defaults to your wallet" /></label>
+            <button class="btn" type="submit">Create market</button>
+          </form>
+          <ul id="markets" class="markets"></ul>
+        </section>
+      </aside>
+
+      <section class="main">
+        <div id="empty" class="panel empty">Pick a market on the left, or create one.</div>
+
+        <div id="market-view" hidden>
+          <article id="market" class="panel market"></article>
+
+          <section class="panel">
+            <h2>Guards</h2>
+            <div id="guards" class="guards"></div>
+          </section>
+
+          <section class="panel">
+            <h2>Place a bet</h2>
+            <div class="bet">
+              <label class="amount">Amount (SOL)
+                <input id="amount" type="number" min="0" step="0.001" value="0.05" />
+              </label>
+              <button class="btn yes" data-action="bet" data-side="0">Bet YES</button>
+              <button class="btn no" data-action="bet" data-side="1">Bet NO</button>
+            </div>
+            <p id="bet-hint" class="hint"></p>
+          </section>
+
+          <section class="panel">
+            <h2>Your position</h2>
+            <div id="position"></div>
+          </section>
+
+          <section id="admin-wrap" class="panel" hidden>
+            <h2>Roles</h2>
+            <div id="admin"></div>
+          </section>
+        </div>
+
+        <section class="panel">
+          <h2>Activity</h2>
+          <ol id="log" class="log"></ol>
+        </section>
+      </section>
+    </main>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

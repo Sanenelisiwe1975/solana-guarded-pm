@@ -10,6 +10,23 @@ A parimutuel binary prediction market with built-in safety rules:
 
 Funds are native SOL held in the market account. Payouts round down, so the account never pays out more than it holds.
 
+## Deployed (devnet)
+- Program: `14ikkiVjN8eDTYyYRmXnodPJGCAHgL1M8Ti8SMPRa81o` ([explorer](https://explorer.solana.com/address/14ikkiVjN8eDTYyYRmXnodPJGCAHgL1M8Ti8SMPRa81o?cluster=devnet))
+- IDL is published on-chain (`anchor idl fetch 14ikki… --provider.cluster devnet`)
+
+## Run the UI
+```
+cd app && npm install && npm run dev
+```
+Open the printed localhost URL, set your wallet (Phantom, Solflare or Backpack) to devnet, and connect. Use **+ New** to create a market; the resolver and guardian default to your wallet.
+
+## Run the tests
+```
+npm install
+ANCHOR_PROVIDER_URL=https://api.devnet.solana.com ANCHOR_WALLET=~/.config/solana/id.json npm test
+```
+End-to-end against the deployed program, about 2 minutes: create, bets on both sides, whale cap refusal, pause/unpause, cool-down refusal, resolve, dispute-window refusal, payout.
+
 ## Status
 - `cargo test` compiles and passes (payout math).
 - Resolution is done by a resolver key for now. A Pyth price-threshold resolver is the next upgrade if there's time.
