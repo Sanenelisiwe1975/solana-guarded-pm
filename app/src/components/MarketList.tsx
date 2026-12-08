@@ -11,8 +11,9 @@ import { Button } from "./ui/Button";
 import { cn } from "./ui/cn";
 import { Skeleton } from "./ui/Skeleton";
 
-type Filter = "live" | "settled" | "mine";
+type Filter = "all" | "live" | "settled" | "mine";
 const FILTERS: { id: Filter; label: string }[] = [
+  { id: "all", label: "All" },
   { id: "live", label: "Live" },
   { id: "settled", label: "Settled" },
   { id: "mine", label: "Mine" },
@@ -23,7 +24,7 @@ export function MarketList({ selected, onSelect, onCreate }: { selected: string 
   const now = useNow();
   const { publicKey } = useWallet();
   const me = publicKey?.toBase58();
-  const [filter, setFilter] = useState<Filter>("live");
+  const [filter, setFilter] = useState<Filter>("all");
   const [query, setQuery] = useState("");
 
   const visible = useMemo(() => {
@@ -52,7 +53,7 @@ export function MarketList({ selected, onSelect, onCreate }: { selected: string 
           <Search className="size-4 text-faint" aria-hidden />
           <input value={query} onChange={(e) => setQuery(e.target.value)} placeholder="Search questions" className="w-full bg-transparent text-sm outline-none placeholder:text-faint" aria-label="Search markets" />
         </label>
-        <div role="tablist" aria-label="Filter markets" className="grid grid-cols-3 rounded-lg bg-bg p-0.5">
+        <div role="tablist" aria-label="Filter markets" className="grid grid-cols-4 rounded-lg bg-bg p-0.5">
           {FILTERS.map((f) => (
             <button key={f.id} type="button" role="tab" aria-selected={filter === f.id} onClick={() => setFilter(f.id)}
               className={cn("h-7 rounded-md text-xs font-semibold transition", filter === f.id ? "bg-surface-3 text-fg" : "text-faint hover:text-muted")}>

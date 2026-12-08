@@ -1,4 +1,5 @@
-import { AnchorProvider, BN, Program, type IdlAccounts, type Wallet } from "@coral-xyz/anchor";
+import { AnchorProvider, BN, Program, type IdlAccounts } from "@coral-xyz/anchor";
+import type { AnchorWallet } from "@solana/wallet-adapter-react";
 import { Connection, PublicKey, type Transaction, type VersionedTransaction } from "@solana/web3.js";
 import { Buffer } from "buffer";
 import idlJson from "../../../target/idl/guarded_pm.json";
@@ -13,7 +14,7 @@ export type PositionAccount = IdlAccounts<GuardedPm>["position"];
 export type GuardedPmProgram = Program<GuardedPm>;
 
 /** Used for reads before a wallet connects. Any attempt to sign fails loudly. */
-const readOnlyWallet: Wallet = {
+const readOnlyWallet: AnchorWallet = {
   publicKey: PublicKey.default,
   signTransaction: async <T extends Transaction | VersionedTransaction>(): Promise<T> => {
     throw new Error("Connect a wallet to sign transactions");
@@ -23,7 +24,7 @@ const readOnlyWallet: Wallet = {
   },
 };
 
-export function createProgram(connection: Connection, wallet?: Wallet): GuardedPmProgram {
+export function createProgram(connection: Connection, wallet?: AnchorWallet): GuardedPmProgram {
   return new Program<GuardedPm>(
     IDL,
     new AnchorProvider(connection, wallet ?? readOnlyWallet, { commitment: "confirmed" })

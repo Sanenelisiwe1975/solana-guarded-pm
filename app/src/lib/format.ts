@@ -38,4 +38,12 @@ export function formatAgo(ts: number, now: number): string {
   return new Date(ts * 1000).toLocaleDateString();
 }
 
+/** Seconds → "25s", "1m 30s", "2h", "1d 4h": for configured spans, not countdowns. */
+export function formatSpan(totalSecs: number): string {
+  const s = Math.max(0, Math.round(totalSecs));
+  const parts: [number, string][] = [[Math.floor(s / 86_400), "d"], [Math.floor((s % 86_400) / 3600), "h"], [Math.floor((s % 3600) / 60), "m"], [s % 60, "s"]];
+  const used = parts.filter(([n]) => n > 0).slice(0, 2);
+  return used.length ? used.map(([n, u]) => `${n}${u}`).join(" ") : "0s";
+}
+
 export const formatPct = (bps: number) => `${(bps / 100).toLocaleString("en-US", { maximumFractionDigits: 2 })}%`;

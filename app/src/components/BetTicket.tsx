@@ -58,6 +58,24 @@ export function BetTicket({ m }: { m: MarketView }) {
     });
   };
 
+  if (!open)
+    return (
+      <Card>
+        <CardHeader title="Place a bet" />
+        <CardBody>
+          <div className="rounded-xl bg-surface-2 p-4 text-center">
+            <p className="text-sm font-semibold">{phase === "paused" ? "Market paused" : "Betting has closed"}</p>
+            <p className="mt-1 text-[13px] text-muted">
+              {phase === "paused" ? "The guardian paused betting. It reopens if they unpause."
+                : phase === "awaiting" ? "Waiting for the resolver to set the result."
+                : phase === "voided" ? "This market was voided. Every stake is refundable."
+                : `${SIDE_LABEL[m.outcome!]} won. Winners can claim below.`}
+            </p>
+          </div>
+        </CardBody>
+      </Card>
+    );
+
   return (
     <Card>
       <CardHeader title="Place a bet" />

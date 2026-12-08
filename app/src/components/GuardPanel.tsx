@@ -1,7 +1,7 @@
 import { Gauge, Hourglass, ShieldCheck, Scale } from "lucide-react";
 import type { ReactNode } from "react";
 import { useNow } from "../hooks/ChainClock";
-import { formatDuration, formatPct, formatSol } from "../lib/format";
+import { formatDuration, formatPct, formatSol, formatSpan } from "../lib/format";
 import { cooldownStart, disputeEnd, guardStatuses, shareCap, totalPool, type GuardInfo, type GuardStatus, type MarketView } from "../lib/market";
 import { Card, CardBody, CardHeader } from "./ui/Card";
 import { cn } from "./ui/cn";
@@ -32,7 +32,7 @@ export function GuardPanel({ m }: { m: MarketView }) {
             : <>Arms at {formatSol(m.minPoolForShareCap)}, pool is {formatSol(total)}</>
           } />
         <Guard g={byId.cooldown} icon={<Hourglass className="size-4" />} title="Cool-down"
-          rule={`Bets over ${formatSol(m.cooldownMaxBet)} are refused in the last ${formatDuration(m.cooldownSecs)} before close.`}
+          rule={`Bets over ${formatSol(m.cooldownMaxBet)} are refused in the last ${formatSpan(m.cooldownSecs)} before close.`}
           detail={
             byId.cooldown.status === "active" ? <>Large bets refused for <b className="text-fg tabular">{formatDuration(m.closeTs - now)}</b></>
             : byId.cooldown.status === "armed" ? <>Starts in <span className="tabular">{formatDuration(cooldownStart(m) - now)}</span></>
@@ -40,9 +40,9 @@ export function GuardPanel({ m }: { m: MarketView }) {
           } />
         <Guard g={byId.guardian} icon={<ShieldCheck className="size-4" />} title="Guardian"
           rule="Can pause, unpause and void. Can never resolve or move funds."
-          detail={byId.guardian.status === "active" ? "Market is paused: no bets until the guardian unpauses." : "Standing by."} />
+          detail={byId.guardian.status === "active" ? "Market is paused: no bets until the guardian unpauses." : byId.guardian.status === "passed" ? "Market is settled." : "Standing by."} />
         <Guard g={byId.dispute} icon={<Gauge className="size-4" />} title="Dispute window"
-          rule={`Claims open ${formatDuration(m.disputeSecs)} after resolution; the guardian can void in between.`}
+          rule={`Claims open ${formatSpan(m.disputeSecs)} after resolution; the guardian can void in between.`}
           detail={
             byId.dispute.status === "active" ? <>Claims locked for <b className="text-fg tabular">{formatDuration(disputeEnd(m) - now)}</b></>
             : byId.dispute.status === "passed" ? "Passed. Claims are open."

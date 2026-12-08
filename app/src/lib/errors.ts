@@ -22,7 +22,7 @@ const GUARD_TITLES: Record<string, string> = {
   Unauthorized: "Not authorized",
 };
 
-const ERRORS_BY_NUMBER = new Map(IDL.errors.map((e) => [e.code, e]));
+const ERRORS_BY_NUMBER = new Map<number, { name: string; msg: string }>(IDL.errors.map((e) => [e.code, e]));
 
 function programErrorFromLogs(logs: string[] | undefined) {
   const hex = logs?.join("\n").match(/custom program error: 0x([0-9a-f]+)/i)?.[1];

@@ -182,7 +182,10 @@ export function guardStatuses(m: MarketView, now: number): GuardInfo[] {
       phase === "cooldown" && m.cooldownSecs > 0 ? Math.min(1, (now - cdStart) / m.cooldownSecs) : undefined,
   };
 
-  const guardian: GuardInfo = { id: "guardian", status: phase === "paused" ? "active" : "armed" };
+  const guardian: GuardInfo = {
+    id: "guardian",
+    status: phase === "paused" ? "active" : phase === "claimable" || phase === "voided" ? "passed" : "armed",
+  };
 
   const dispute: GuardInfo = {
     id: "dispute",

@@ -18,7 +18,22 @@ Funds are native SOL held in the market account. Payouts round down, so the acco
 ```
 cd app && npm install && npm run dev
 ```
-Open the printed localhost URL, set your wallet (Phantom, Solflare or Backpack) to devnet, and connect. Use **+ New** to create a market; the resolver and guardian default to your wallet.
+Open the printed localhost URL, set your wallet (Phantom, Solflare, Backpack or any Wallet Standard wallet) to devnet, and connect. Use **New market** to create one; the resolver and guardian default to your wallet. Optional: copy `app/.env.example` to `app/.env` and set `VITE_RPC_URL` to a dedicated devnet RPC.
+
+`npm run build` type-checks and builds to `app/dist`; `npm test` runs the unit tests for the market logic.
+
+Stack: React 19, TypeScript, Vite, Tailwind v4, Solana wallet adapter, TanStack Query, Anchor client generated from the IDL.
+
+```
+app/src/
+  lib/          pure logic, no React: market math and guard checks (mirrors the program), formatting, error decoding, instruction wrappers
+  hooks/        data and side effects: RPC queries, the tx → toast → refetch loop, cluster-time clock, session log of refused attempts
+  components/   UI; ui/ holds the primitives (Button, Card, Badge, Address…)
+```
+Notes:
+- Countdowns use cluster time, not the browser clock, so they match what the program enforces.
+- The bet ticket predicts guard refusals with the same checks, in the same order, as `place_bet`, but still lets you submit so the demo shows the program refusing it.
+- Refused transactions fail in simulation and never land on-chain, so the activity feed merges on-chain program events with this session's refused attempts.
 
 ## Run the tests
 ```
