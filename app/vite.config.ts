@@ -1,7 +1,11 @@
+import tailwindcss from "@tailwindcss/vite";
+import react from "@vitejs/plugin-react";
 import { defineConfig } from "vite";
 import { nodePolyfills } from "vite-plugin-node-polyfills";
 
 export default defineConfig({
-  plugins: [nodePolyfills({ include: ["buffer"], globals: { Buffer: true } })],
-  server: { fs: { allow: [".."] } }, // IDL and types live in ../target
+  plugins: [react(), tailwindcss(), nodePolyfills({ include: ["buffer"], globals: { Buffer: true } })],
+  server: { fs: { allow: [".."] } }, // the IDL and its types live in ../target
+  build: { chunkSizeWarningLimit: 1500 },
+  test: { environment: "node", include: ["src/**/*.test.ts"] },
 });
