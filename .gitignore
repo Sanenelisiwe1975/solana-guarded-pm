@@ -1,0 +1,27 @@
+# Build output (keep the IDL and TS types so the UI and tests work from a fresh clone)
+target/*
+!target/idl/
+!target/types/
+
+# Keypairs: never commit. Back up target/deploy/guarded_pm-keypair.json separately.
+*-keypair.json
+id.json
+
+# Anchor / local validator
+.anchor/
+test-ledger/
+.yarn/
+
+# Node
+node_modules/
+dist/
+*.tsbuildinfo
+npm-debug.log*
+
+# Env and editor/OS noise
+.env
+.env.*
+*.log
+.DS_Store
+.idea/
+.vscode/
