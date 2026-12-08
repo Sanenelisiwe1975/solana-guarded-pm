@@ -1,0 +1,9 @@
+[toolchain]
+anchor_version = "0.31.1"
+
+[programs.devnet]
+guarded_pm = "14ikkiVjN8eDTYyYRmXnodPJGCAHgL1M8Ti8SMPRa81o"
+
+[provider]
+cluster = "devnet"
+wallet = "~/.config/solana/id.json"

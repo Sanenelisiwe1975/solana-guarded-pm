@@ -1,0 +1,14 @@
+/home/wtc/Downloads/solana-guarded-pm/target/sbpfv1-solana-solana/release/deps/libserde-d993219b0ae01ab3.rmeta: /home/wtc/.cargo/registry/src/index.crates.io-6f17d22bba15001f/serde-1.0.229/src/lib.rs /home/wtc/.cargo/registry/src/index.crates.io-6f17d22bba15001f/serde-1.0.229/src/integer128.rs /home/wtc/.cargo/registry/src/index.crates.io-6f17d22bba15001f/serde-1.0.229/src/private/mod.rs /home/wtc/.cargo/registry/src/index.crates.io-6f17d22bba15001f/serde-1.0.229/src/private/de.rs /home/wtc/.cargo/registry/src/index.crates.io-6f17d22bba15001f/serde-1.0.229/src/private/ser.rs /home/wtc/Downloads/solana-guarded-pm/target/sbpfv1-solana-solana/release/build/serde-0e86a7ad46cac297/out/private.rs
+
+/home/wtc/Downloads/solana-guarded-pm/target/sbpfv1-solana-solana/release/deps/libserde-d993219b0ae01ab3.rlib: /home/wtc/.cargo/registry/src/index.crates.io-6f17d22bba15001f/serde-1.0.229/src/lib.rs /home/wtc/.cargo/registry/src/index.crates.io-6f17d22bba15001f/serde-1.0.229/src/integer128.rs /home/wtc/.cargo/registry/src/index.crates.io-6f17d22bba15001f/serde-1.0.229/src/private/mod.rs /home/wtc/.cargo/registry/src/index.crates.io-6f17d22bba15001f/serde-1.0.229/src/private/de.rs /home/wtc/.cargo/registry/src/index.crates.io-6f17d22bba15001f/serde-1.0.229/src/private/ser.rs /home/wtc/Downloads/solana-guarded-pm/target/sbpfv1-solana-solana/release/build/serde-0e86a7ad46cac297/out/private.rs
+
+/home/wtc/Downloads/solana-guarded-pm/target/sbpfv1-solana-solana/release/deps/serde-d993219b0ae01ab3.d: /home/wtc/.cargo/registry/src/index.crates.io-6f17d22bba15001f/serde-1.0.229/src/lib.rs /home/wtc/.cargo/registry/src/index.crates.io-6f17d22bba15001f/serde-1.0.229/src/integer128.rs /home/wtc/.cargo/registry/src/index.crates.io-6f17d22bba15001f/serde-1.0.229/src/private/mod.rs /home/wtc/.cargo/registry/src/index.crates.io-6f17d22bba15001f/serde-1.0.229/src/private/de.rs /home/wtc/.cargo/registry/src/index.crates.io-6f17d22bba15001f/serde-1.0.229/src/private/ser.rs /home/wtc/Downloads/solana-guarded-pm/target/sbpfv1-solana-solana/release/build/serde-0e86a7ad46cac297/out/private.rs
+
+/home/wtc/.cargo/registry/src/index.crates.io-6f17d22bba15001f/serde-1.0.229/src/lib.rs:
+/home/wtc/.cargo/registry/src/index.crates.io-6f17d22bba15001f/serde-1.0.229/src/integer128.rs:
+/home/wtc/.cargo/registry/src/index.crates.io-6f17d22bba15001f/serde-1.0.229/src/private/mod.rs:
+/home/wtc/.cargo/registry/src/index.crates.io-6f17d22bba15001f/serde-1.0.229/src/private/de.rs:
+/home/wtc/.cargo/registry/src/index.crates.io-6f17d22bba15001f/serde-1.0.229/src/private/ser.rs:
+/home/wtc/Downloads/solana-guarded-pm/target/sbpfv1-solana-solana/release/build/serde-0e86a7ad46cac297/out/private.rs:
+
+# env-dep:OUT_DIR=/home/wtc/Downloads/solana-guarded-pm/target/sbpfv1-solana-solana/release/build/serde-0e86a7ad46cac297/out
